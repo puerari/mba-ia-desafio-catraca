@@ -35,7 +35,7 @@
       "wave": "W2",
       "dir": "docs/features/F03-gateway",
       "branch": "feat/F03-gateway",
-      "status": "pending",
+      "status": "in_evaluation",
       "latestReport": null,
       "pr": null
     },
