@@ -21,7 +21,8 @@ CREATE TABLE tickets (
   card_last4     text NOT NULL,                          -- nunca o número inteiro
   checked_in_at  timestamptz,                            -- check-in não é status (F06)
   created_at     timestamptz NOT NULL DEFAULT now(),
-  updated_at     timestamptz NOT NULL DEFAULT now()
+  updated_at     timestamptz NOT NULL DEFAULT now(),
+  created_seq    bigint GENERATED ALWAYS AS IDENTITY UNIQUE  -- ordem de criação sem depender do relógio
 );
 CREATE INDEX tickets_event_status_idx ON tickets(event_id, status);
 CREATE INDEX tickets_user_idx ON tickets(user_id);
@@ -44,7 +45,7 @@ Alternativas descartadas: contador em memória (quebra com mais de um processo),
 | `countsByStatus(eventId)` | `{ pending, confirmed, declined, cancelled, refunded }`. |
 | `getById(id)` | Ingresso `{ id, eventId, code, status, channel, userId, buyerEmail, priceCents, checkedIn, checkedInAt, createdAt }` ou `null`. |
 | `findByCodeForEvent(eventId, code)` | Ingresso daquele evento com aquele código (comparação em maiúsculas, aparado) ou `null`. |
-| `listByUser(userId)` | Ingressos do participante com `eventName` e `eventStartsAt`, mais recentes primeiro. |
+| `listByUser(userId)` | Ingressos do participante com `eventName` e `eventStartsAt`, mais recentes primeiro (por `created_seq`, não por `created_at`: o relógio pode empatar ou recuar, como na F02-002). |
 | `STATUS_LABELS` | `{ pending: 'pendente', confirmed: 'confirmado', declined: 'recusado', cancelled: 'cancelado', refunded: 'estornado' }`. |
 
 ## Páginas e rotas
