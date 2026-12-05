@@ -66,8 +66,8 @@ Toda feature se registra na base da F01 (registro de módulos em `src/app/featur
 **Provê**
 - `P-F02-events`: tabela `events` e serviço `ctx.events` (`create`, `update`, `publish`, `getById`, `getOwned`, `listByOrganizer`, `listOnSale`, `isOnSale`, `lockForUpdate(client, id)`), com validação de R01 e estados `draft → published → cancelled`.
 - `P-F02-occupancy-hook`: `ctx.events.setOccupancyCounter(fn)`; a edição de lotação compara com o contador dentro da mesma transação que trava o evento (R03).
-- `P-F02-management`: página de gestão `/organizador/eventos/:id` (R04) com o ponto de extensão `ctx.ui.managementSections`, e o middleware `ctx.events.requireOwnedEvent` (404 sem dados para quem não é dono, R13).
-- `P-F02-storefront`: vitrine `/` e página pública `/eventos/:id` (só eventos à venda), com o ponto de extensão `ctx.ui.publicEventSections`.
+- `P-F02-management`: página de gestão `/organizador/eventos/:id` (R04) com o slot `management` (`ctx.ui.add('management', …)`), e o middleware `ctx.events.requireOwnedEvent` (404 sem dados para quem não é dono, R13).
+- `P-F02-storefront`: vitrine `/` e página pública `/eventos/:id` (só eventos à venda), com o slot `publicEvent` (`ctx.ui.add('publicEvent', …)`).
 - `P-F02-edit-guard`: evento cancelado não aceita edição nem publicação.
 
 **Consome**: `P-F01-app`, `P-F01-db`, `P-F01-auth` (F01).
