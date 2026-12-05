@@ -21,7 +21,7 @@ Isso deixa a resposta assíncrona real (a aplicação nunca espera o gateway, R0
 
 | Arquivo | Conteúdo |
 |---|---|
-| `rules.js` | `decide(cardNumber) → { result, minMs, maxMs }` pelos 4 últimos dígitos: `0001` → approved 2000–5000; `0002` → declined 2000–5000; `0003` → approved 30000–40000; `0004` → declined 30000–40000; qualquer outro → declined 2000–5000. `pickDelayMs(rule, scale = 1, random = Math.random)` → `(minMs + random·(maxMs−minMs))·scale`. |
+| `rules.js` | `decide(cardNumber) → { result, minMs, maxMs }` pelos 4 últimos dígitos: `0001` → approved 2000–4500; `0002` → declined 2000–4500; `0003` → approved 31000–39000; `0004` → declined 31000–39000; qualquer outro → declined 2000–4500. As janelas sorteadas ficam dentro das faixas do brief (2–5 s e 30–40 s) com folga, para que a resposta medida de ponta a ponta, com latência de rede e recarga da página, continue nelas e uma compra lenta siga pendente antes de 30 s. `pickDelayMs(rule, scale = 1, random = Math.random)` → `(minMs + random·(maxMs−minMs))·scale`. |
 | `server.js` | `createGatewayServer({ delayScale = 1, webhookSecret, log, fetchImpl = fetch })` → `{ app, listen(port, host), close(), charges }`. |
 | `main.js` | Entrada do container: lê `GATEWAY_PORT` (4000), `GATEWAY_DELAY_SCALE` (1), `GATEWAY_WEBHOOK_SECRET`; encerra limpo com SIGTERM. |
 | `probe.js` | Ferramenta de verificação (roda dentro do container `app`): abre um listener temporário, pede cobranças ao gateway para os cartões passados, mede o tempo até cada webhook, confere a assinatura e imprime uma linha JSON por cartão (`{ card, accepted202Ms, result, seconds, signatureValid }`). |
