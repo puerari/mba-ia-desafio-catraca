@@ -6,7 +6,7 @@
 - `WEB=http://localhost:3000`; sessões como no contrato da F02 (`/tmp/a` organizador A, `/tmp/p` participante da seed); `FUT=$(date -d '+30 days' +%Y-%m-%dT21:00)`.
 - Criar e publicar evento como A: `POST /organizador/eventos` (campos `name`, `startsAt`, `venue`, `capacity`, `price`) e `POST /organizador/eventos/<id>/publicar`.
 - Comprar pela vitrine: `curl -s -b /tmp/p -o /dev/null -w '%{http_code} %{redirect_url}\n' -d cardNumber=<cartão> $WEB/eventos/<id>/comprar`.
-- Status no banco: `docker compose exec -T db psql -U catraca -d catraca -tAc "select code,status,price_cents from tickets where event_id='<id>' order by created_at"`.
+- Status no banco: `docker compose exec -T db psql -U catraca -d catraca -tAc "select code,status,price_cents from tickets where event_id='<id>' order by created_seq"`.
 
 ## Itens verificáveis
 
