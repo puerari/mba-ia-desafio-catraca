@@ -156,9 +156,11 @@ export function createEventsService(db) {
     return toEvent(rows[0]);
   }
 
+  // Mais recentes primeiro pela sequência de criação (migração F02-002), não pelo relógio:
+  // created_at pode empatar ou recuar entre dois INSERTs.
   async function listByOrganizer(organizerId) {
     const { rows } = await db.query(
-      'SELECT * FROM events WHERE organizer_id = $1 ORDER BY created_at DESC, id DESC',
+      'SELECT * FROM events WHERE organizer_id = $1 ORDER BY created_seq DESC',
       [organizerId],
     );
     return rows.map(toEvent);

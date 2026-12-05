@@ -482,6 +482,29 @@ describe('F02 eventos do organizador e vitrine', () => {
     assert.equal(locked.found.id, ev.id);
     assert.equal(locked.missing, null);
   });
+
+  test('"mais recentes primeiro" não depende do relógio (created_at empatado ou recuado)', async () => {
+    const { rows } = await env.ctx.db.query('SELECT id FROM users WHERE email = $1', [SEED.orgA]);
+    const orgAId = rows[0].id;
+    const ids = [];
+    for (const name of ['Relógio 1', 'Relógio 2', 'Relógio 3']) {
+      ids.push((await env.ctx.events.create(orgAId, eventFields({ name }))).event.id);
+    }
+    const order = async () => (await env.ctx.events.listByOrganizer(orgAId)).map((e) => e.id).slice(0, 3);
+    const expected = [...ids].reverse();
+
+    // Empate: os três no mesmo instante (o desempate por id aleatório decidiria ao acaso).
+    await env.ctx.db.query("UPDATE events SET created_at = '2026-01-01T12:00:00Z' WHERE id = ANY($1)", [ids]);
+    assert.deepEqual(await order(), expected);
+
+    // Recuo do relógio: o mais novo ficou com o created_at mais antigo.
+    await env.ctx.db.query(
+      "UPDATE events SET created_at = '2026-01-01T12:00:00Z'::timestamptz - make_interval(secs => array_position($1::text[], id)) WHERE id = ANY($1)",
+      [ids],
+    );
+    assert.deepEqual(await order(), expected);
+    assert.deepEqual((await orgA.get('/organizador')).text.match(/Relógio \d/g).slice(0, 3), ['Relógio 3', 'Relógio 2', 'Relógio 1']);
+  });
 });
 
 // Como as features seguintes (F04, F06, F07) usam a F02: seções nos slots
