@@ -35,8 +35,8 @@
       "wave": "W2",
       "dir": "docs/features/F03-gateway",
       "branch": "feat/F03-gateway",
-      "status": "pending",
-      "latestReport": null,
+      "status": "done",
+      "latestReport": "docs/features/F03-gateway/reports/2026-12-05-2023-avaliacao.md",
       "pr": null
     },
     {

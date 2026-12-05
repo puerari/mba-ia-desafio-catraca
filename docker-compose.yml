@@ -24,10 +24,15 @@ services:
       PORT: "3000"
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
       TZ: America/Sao_Paulo
+      GATEWAY_URL: http://gateway:4000
+      GATEWAY_CALLBACK_URL: http://app:3000/internal/gateway/webhook
+      GATEWAY_WEBHOOK_SECRET: ${GATEWAY_WEBHOOK_SECRET:-catraca-dev-webhook-secret}
     ports:
       - "${CATRACA_PORT:-3000}:3000"
     depends_on:
       db:
+        condition: service_healthy
+      gateway:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -35,6 +40,25 @@ services:
       timeout: 3s
       retries: 30
       start_period: 5s
+
+  # Gateway de pagamento simulado (F03): mesma imagem, outro comando. Sem porta publicada
+  # no host; só a aplicação fala com ele, pela rede interna do Compose.
+  gateway:
+    build:
+      context: .
+      target: prod
+    command: ["node", "src/gateway/main.js"]
+    environment:
+      GATEWAY_PORT: "4000"
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+      GATEWAY_WEBHOOK_SECRET: ${GATEWAY_WEBHOOK_SECRET:-catraca-dev-webhook-secret}
+      TZ: America/Sao_Paulo
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 3s
 
 volumes:
   db-data:
