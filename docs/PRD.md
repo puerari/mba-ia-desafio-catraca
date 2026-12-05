@@ -263,6 +263,7 @@ Verificados pelo **Fluxo do avaliador** rodado na `main` a partir de um clone li
 - Atualização em tempo real (recarregar a página basta).
 - Fusos horários: o produto usa um fuso fixo, America/Sao_Paulo (UTC−03:00, sem horário de verão).
 - Recuperar cobranças em andamento se o container do gateway for reiniciado (o webhook é tentado de novo se a aplicação estiver fora, mas o gateway guarda os agendamentos em memória).
+- Gateway inalcançável na hora da compra: a aplicação tenta pedir a cobrança de novo algumas vezes e registra o erro; se mesmo assim não conseguir, o ingresso continua pendente (sem reconciliação automática).
 - Recuperação de senha, edição de perfil, paginação, busca.
 
 ## 8. Rastreio regra → critérios
