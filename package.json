@@ -1,0 +1,30 @@
+{
+  "name": "catraca",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Catraca: venda de ingressos para eventos pequenos (MVP construído em modo agente)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "up": "./scripts/up.sh",
+    "down": "./scripts/down.sh",
+    "gates": "./scripts/gates.sh",
+    "seed": "./scripts/seed.sh",
+    "start": "node src/app/server.js",
+    "lint": "eslint .",
+    "check-docs": "node scripts/check-docs.mjs",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "gates:inside": "npm run lint && npm run check-docs && npm test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
+  }
+}
