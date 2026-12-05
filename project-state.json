@@ -45,8 +45,8 @@
       "wave": "W3",
       "dir": "docs/features/F04-compra",
       "branch": "feat/F04-compra",
-      "status": "in_evaluation",
-      "latestReport": null,
+      "status": "done",
+      "latestReport": "docs/features/F04-compra/reports/2026-12-05-2055-avaliacao.md",
       "pr": null
     },
     {
