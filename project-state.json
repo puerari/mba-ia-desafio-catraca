@@ -25,8 +25,8 @@
       "wave": "W2",
       "dir": "docs/features/F02-eventos",
       "branch": "feat/F02-eventos",
-      "status": "in_evaluation",
-      "latestReport": null,
+      "status": "done",
+      "latestReport": "docs/features/F02-eventos/reports/2026-12-05-2027-avaliacao.md",
       "pr": null
     },
     {
