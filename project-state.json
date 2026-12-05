@@ -9,12 +9,75 @@
     "done": "o relatório mais recente aprova todos os itens e o PR está na main"
   },
   "features": [
-    { "id": "F01", "name": "Fundação: harness, contas e sessões", "wave": "W1", "dir": "docs/features/F01-fundacao", "branch": "feat/F01-fundacao", "status": "in_progress", "latestReport": null, "pr": null },
-    { "id": "F02", "name": "Eventos do organizador e vitrine", "wave": "W2", "dir": "docs/features/F02-eventos", "branch": "feat/F02-eventos", "status": "pending", "latestReport": null, "pr": null },
-    { "id": "F03", "name": "Gateway de pagamento simulado", "wave": "W2", "dir": "docs/features/F03-gateway", "branch": "feat/F03-gateway", "status": "pending", "latestReport": null, "pr": null },
-    { "id": "F04", "name": "Compra e ingressos", "wave": "W3", "dir": "docs/features/F04-compra", "branch": "feat/F04-compra", "status": "pending", "latestReport": null, "pr": null },
-    { "id": "F05", "name": "API de parceiros", "wave": "W4", "dir": "docs/features/F05-api-parceiros", "branch": "feat/F05-api-parceiros", "status": "pending", "latestReport": null, "pr": null },
-    { "id": "F06", "name": "Check-in e painel", "wave": "W4", "dir": "docs/features/F06-checkin-painel", "branch": "feat/F06-checkin-painel", "status": "pending", "latestReport": null, "pr": null },
-    { "id": "F07", "name": "Cancelamento de evento", "wave": "W5", "dir": "docs/features/F07-cancelamento", "branch": "feat/F07-cancelamento", "status": "pending", "latestReport": null, "pr": null }
+    {
+      "id": "F01",
+      "name": "Fundação: harness, contas e sessões",
+      "wave": "W1",
+      "dir": "docs/features/F01-fundacao",
+      "branch": "feat/F01-fundacao",
+      "status": "done",
+      "latestReport": "docs/features/F01-fundacao/reports/2026-12-05-2004-avaliacao.md",
+      "pr": null
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador e vitrine",
+      "wave": "W2",
+      "dir": "docs/features/F02-eventos",
+      "branch": "feat/F02-eventos",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    },
+    {
+      "id": "F03",
+      "name": "Gateway de pagamento simulado",
+      "wave": "W2",
+      "dir": "docs/features/F03-gateway",
+      "branch": "feat/F03-gateway",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    },
+    {
+      "id": "F04",
+      "name": "Compra e ingressos",
+      "wave": "W3",
+      "dir": "docs/features/F04-compra",
+      "branch": "feat/F04-compra",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    },
+    {
+      "id": "F05",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "dir": "docs/features/F05-api-parceiros",
+      "branch": "feat/F05-api-parceiros",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    },
+    {
+      "id": "F06",
+      "name": "Check-in e painel",
+      "wave": "W4",
+      "dir": "docs/features/F06-checkin-painel",
+      "branch": "feat/F06-checkin-painel",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    },
+    {
+      "id": "F07",
+      "name": "Cancelamento de evento",
+      "wave": "W5",
+      "dir": "docs/features/F07-cancelamento",
+      "branch": "feat/F07-cancelamento",
+      "status": "pending",
+      "latestReport": null,
+      "pr": null
+    }
   ]
 }

@@ -6,7 +6,7 @@ Este arquivo é o ponto de partida de qualquer agente (implementador ou avaliado
 
 | Para | Comando | Observações |
 |---|---|---|
-| Subir tudo | `./scripts/up.sh` (ou `npm run up`) | Docker Compose: banco, app e gateway simulado. Espera os healthchecks; sai com a seed carregada. Produto em `http://localhost:3000`. |
+| Subir tudo | `./scripts/up.sh` (ou `npm run up`) | Docker Compose: banco, app e (a partir da F03) gateway simulado. Espera os healthchecks; sai com a seed carregada. Produto em `http://localhost:3000`. |
 | Derrubar tudo | `./scripts/down.sh` (ou `npm run down`) | Para e remove containers e rede. Mantém o volume do banco; `./scripts/down.sh --purge` apaga também. |
 | Gates | `./scripts/gates.sh` (ou `npm run gates`) | Lint (ESLint) + `scripts/check-docs.mjs` + testes (`node --test`) num Postgres efêmero. Precisa terminar com código 0 antes de abrir PR. |
 | Rodar a seed de novo | `./scripts/seed.sh` | Idempotente. |
