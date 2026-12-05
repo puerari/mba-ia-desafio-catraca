@@ -27,6 +27,7 @@ services:
       GATEWAY_URL: http://gateway:4000
       GATEWAY_CALLBACK_URL: http://app:3000/internal/gateway/webhook
       GATEWAY_WEBHOOK_SECRET: ${GATEWAY_WEBHOOK_SECRET:-catraca-dev-webhook-secret}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-parceiro-2026}
     ports:
       - "${CATRACA_PORT:-3000}:3000"
     depends_on:
