@@ -26,6 +26,8 @@ CREATE INDEX events_organizer_idx ON events(organizer_id);
 CREATE INDEX events_status_idx ON events(status);
 ```
 
+Migração `F02-002-eventos-ordem-criacao.sql` (correção após a 1ª avaliação): coluna `created_seq bigint` alimentada por sequência; `listByOrganizer` ordena por ela ("mais recentes primeiro" sem depender do relógio do servidor, que pode empatar ou recuar e deixava um teste intermitente).
+
 Estados: `draft → published → cancelled`. A F02 cria `draft` e faz `draft → published`; a transição para `cancelled` é da F07, mas a F02 já respeita o estado (vitrine, edição, publicação).
 
 Objeto de evento em JS (`toEvent(row)`): `{ id, organizerId, name, venue, startsAt: Date, capacity, priceCents, status, createdAt, updatedAt, publishedAt, cancelledAt }`.
