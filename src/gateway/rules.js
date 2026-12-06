@@ -1,17 +1,20 @@
 // Regras do gateway simulado (brief): a decisão e o prazo dependem dos 4 últimos
 // dígitos do cartão. O atraso real é sorteado entre minMs e maxMs.
-// As janelas ficam DENTRO das faixas do brief (2–5 s e 30–40 s) com folga: a resposta
-// medida de ponta a ponta (cobrança → webhook → página) inclui latência e precisa
-// continuar dentro da faixa; e uma compra lenta segue pendente antes de 30 s.
+// As janelas ficam DENTRO das faixas do brief (2–5 s e 30–40 s) com folga nas duas
+// pontas: a resposta medida de ponta a ponta (cobrança → webhook → página) inclui
+// latência e precisa continuar dentro da faixa, e o temporizador (relógio monotônico)
+// pode andar alguns por cento fora do tempo real (medido ~6,5% adiantado no WSL2).
+// Mesmo com 7% de deriva para qualquer lado, mínimo e máximo continuam nas faixas; o
+// máximo fica ao menos 0,5 s abaixo do limite; uma compra lenta segue pendente antes de 30 s.
 
 const RULES = {
-  '0001': { result: 'approved', minMs: 2000, maxMs: 4500 },
-  '0002': { result: 'declined', minMs: 2000, maxMs: 4500 },
-  '0003': { result: 'approved', minMs: 31000, maxMs: 39000 },
-  '0004': { result: 'declined', minMs: 31000, maxMs: 39000 },
+  '0001': { result: 'approved', minMs: 2200, maxMs: 4400 },
+  '0002': { result: 'declined', minMs: 2200, maxMs: 4400 },
+  '0003': { result: 'approved', minMs: 33000, maxMs: 37000 },
+  '0004': { result: 'declined', minMs: 33000, maxMs: 37000 },
 };
 
-const DEFAULT_RULE = { result: 'declined', minMs: 2000, maxMs: 4500 };
+const DEFAULT_RULE = { result: 'declined', minMs: 2200, maxMs: 4400 };
 
 export function decide(cardNumber) {
   const last4 = String(cardNumber).slice(-4);

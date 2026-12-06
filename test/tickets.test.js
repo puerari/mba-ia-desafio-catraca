@@ -10,9 +10,9 @@ const DAY = 24 * 60 * 60 * 1000;
 const FUTURE = toLocalInputValue(new Date(Date.now() + 30 * DAY));
 
 const CARD = {
-  approve: '4000000000000001', // aprova em 2–4,5 s × escala
-  decline: '4000000000000002', // recusa em 2–4,5 s × escala
-  slowApprove: '4000000000000003', // aprova em 31–39 s × escala
+  approve: '4000000000000001', // aprova em 2,2–4,4 s × escala
+  decline: '4000000000000002', // recusa em 2,2–4,4 s × escala
+  slowApprove: '4000000000000003', // aprova em 33–37 s × escala
 };
 
 const MSG = {
@@ -99,7 +99,7 @@ describe('F04 compra e ingressos', () => {
   });
 
   test('conta nova compra pela vitrine: pendente sem esperar o gateway e listada em Meus ingressos (CX-03, R06, R09, C-F04-01)', async () => {
-    useGateway(slow); // final 0003 com escala 1: o resultado só viria depois de 31 s
+    useGateway(slow); // final 0003 com escala 1: o resultado só viria depois de 33 s
     const id = await createEvent({ name: 'Show Pendente', capacity: 2 });
 
     const newcomer = createBrowser(env.baseUrl);
@@ -163,7 +163,7 @@ describe('F04 compra e ingressos', () => {
   });
 
   test('pendente ocupa vaga: esgotado na página e compra 409 até a recusa liberar (R05, R06, R07, C-F04-03)', async () => {
-    useGateway(slow); // final 0002 com escala 1: recusa em 2–4,5 s, tempo de sobra para conferir
+    useGateway(slow); // final 0002 com escala 1: recusa em 2,2–4,4 s, tempo de sobra para conferir
     const id = await createEvent({ name: 'Show Lotação Um', capacity: 1 });
 
     const before = await participant.get(`/eventos/${id}`);
