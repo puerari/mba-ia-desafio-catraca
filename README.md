@@ -21,3 +21,5 @@ Pré-requisitos: Docker (Compose v2), Git, bash e Node.js LTS. No Windows, use o
 | Organizador A | `organizador.a@catraca.dev` | `catraca123` |
 | Organizador B | `organizador.b@catraca.dev` | `catraca123` |
 | Participante | `participante@catraca.dev` | `catraca123` |
+
+API de parceiros (`/api/partner/...`): cabeçalho `X-Api-Key: catraca-parceiro-2026`. É o padrão da variável `PARTNER_API_KEY`, que pode ser trocada no ambiente (`PARTNER_API_KEY=outra ./scripts/up.sh`).
