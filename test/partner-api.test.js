@@ -252,7 +252,7 @@ describe('F05 API de parceiros', () => {
 
   test('compra recusada pelo gateway libera a vaga na listagem (R05, R08)', async () => {
     const eventId = await createEvent({ capacity: 1 });
-    // Gateway com escala 0,05 (recusa em 100–225 ms): com o padrão de 0,001 (2–4,5 ms) o
+    // Gateway com escala 0,05 (recusa em 110–220 ms): com o padrão de 0,001 (2,2–4,4 ms) o
     // webhook podia chegar antes da listagem e o teste via a vaga já liberada.
     const slower = await startTestGateway({ delayScale: 0.05 });
     const fastUrl = env.ctx.config.gatewayUrl;

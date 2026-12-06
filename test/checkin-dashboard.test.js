@@ -9,9 +9,9 @@ const DAY = 24 * 60 * 60 * 1000;
 const FUTURE = toLocalInputValue(new Date(Date.now() + 30 * DAY));
 
 const CARD = {
-  approve: '4000000000000001', // aprova em 2–4,5 s × escala
-  decline: '4000000000000002', // recusa em 2–4,5 s × escala
-  slowDecline: '4000000000000004', // recusa em 31–39 s × escala: fica pendente durante o teste
+  approve: '4000000000000001', // aprova em 2,2–4,4 s × escala
+  decline: '4000000000000002', // recusa em 2,2–4,4 s × escala
+  slowDecline: '4000000000000004', // recusa em 33–37 s × escala: fica pendente durante o teste
 };
 
 // Textos exatos de R10, na ordem da spec.
