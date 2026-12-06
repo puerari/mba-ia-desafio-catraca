@@ -199,7 +199,7 @@ describe('F07 cancelamento de evento', () => {
     let e3;
     let t5; // 0003: aprovação lenta, chega depois do cancelamento
     let t6; // 0001: confirmado antes do cancelamento
-    let cancelledAt;
+    let t5PendingAtCancel = false;
 
     test('cancelar com T6 confirmado e T5 pendente: 200, T6 refunded e T5 cancelled na hora (R11, CX-13, CX-14)', async () => {
       e3 = await createEvent({ name: 'E3 Show', capacity: 5, price: '50,00' });
@@ -223,7 +223,6 @@ describe('F07 cancelamento de evento', () => {
       });
 
       const res = await cancelHttp(e3);
-      cancelledAt = Date.now();
       assert.equal(res.status, 200);
       assert.ok(textOf(res.text).includes(success(1, 1)), textOf(res.text));
       assert.ok(textOf(res.text).includes(MSG.cancelledNotice));
@@ -232,14 +231,16 @@ describe('F07 cancelamento de evento', () => {
       // As transições já estão no COMMIT do cancelamento: sem espera nenhuma.
       assert.equal((await apiTicket(t6.ticketId)).status, 'refunded');
       assert.equal((await apiTicket(t5.ticketId)).status, 'cancelled');
-      // E a resposta do gateway para T5 ainda não chegou: é mesmo "tardia".
+      // E a resposta do gateway para T5 ainda não chegou: é mesmo "tardia". A ordem
+      // é provada pelo estado da cobrança, não pelo relógio de parede (que pode recuar).
       assert.equal(gateway.charges.get(t5.ticketId).status, 'processing');
+      t5PendingAtCancel = true;
     });
 
     test('a resposta tardia do gateway (aprovação de T5) chega e não muda nada (CA-F07-03, CX-12)', async () => {
       const charge = await waitForWebhook(t5.ticketId);
       assert.equal(charge.result, 'approved');
-      assert.ok(Date.now() > cancelledAt, 'o webhook chegou depois do cancelamento');
+      assert.ok(t5PendingAtCancel, 'a cobrança de T5 ainda estava em processamento quando o evento foi cancelado');
       assert.equal((await apiTicket(t5.ticketId)).status, 'cancelled');
       assert.equal((await apiTicket(t6.ticketId)).status, 'refunded');
       // Reenviar o mesmo resultado pelo serviço (idempotência) também não muda nada.
