@@ -12,7 +12,7 @@ Este arquivo é o ponto de partida de qualquer agente (implementador ou avaliado
 | Rodar a seed de novo | `./scripts/seed.sh` | Idempotente. |
 | Logs | `docker compose logs -f app gateway` | |
 | Conferir o gateway simulado | `docker compose exec -T app node src/gateway/probe.js 4000000000000001 4000000000000002` | Com o produto no ar. Uma linha JSON por cartão (resultado, segundos até o webhook, assinatura). O gateway não publica porta no host. |
-| Fluxo do avaliador automatizado | `node scripts/evaluator-flow.mjs` | Com o produto no ar; disponível a partir do fim da W5. |
+| Fluxo do avaliador automatizado | `node scripts/evaluator-flow.mjs` | Com o produto no ar (passos 2 a 16 do Fluxo do avaliador, ~3 min). Variáveis opcionais: `WEB`, `API`, `KEY`. |
 
 Para rodar duas cópias ao mesmo tempo (ex.: em worktrees diferentes): `COMPOSE_PROJECT_NAME=catraca-f02 CATRACA_PORT=3102 ./scripts/up.sh` e o mesmo prefixo no `down.sh`. Os gates já usam um nome de projeto único por execução e não publicam portas.
 
