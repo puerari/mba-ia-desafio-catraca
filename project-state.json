@@ -65,7 +65,7 @@
       "wave": "W4",
       "dir": "docs/features/F06-checkin-painel",
       "branch": "feat/F06-checkin-painel",
-      "status": "pending",
+      "status": "in_evaluation",
       "latestReport": null,
       "pr": null
     },
