@@ -75,8 +75,8 @@
       "wave": "W5",
       "dir": "docs/features/F07-cancelamento",
       "branch": "feat/F07-cancelamento",
-      "status": "in_evaluation",
-      "latestReport": null,
+      "status": "done",
+      "latestReport": "docs/features/F07-cancelamento/reports/2026-12-05-2140-avaliacao.md",
       "pr": null
     }
   ]
