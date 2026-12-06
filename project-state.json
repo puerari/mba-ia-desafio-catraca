@@ -75,7 +75,7 @@
       "wave": "W5",
       "dir": "docs/features/F07-cancelamento",
       "branch": "feat/F07-cancelamento",
-      "status": "pending",
+      "status": "in_evaluation",
       "latestReport": null,
       "pr": null
     }
