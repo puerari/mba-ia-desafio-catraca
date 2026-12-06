@@ -3,7 +3,7 @@ import { after, before, describe, test } from 'node:test';
 import { toLocalInputValue } from '../src/app/lib/dates.js';
 import { createBrowser, SEED, textOf } from './helpers/browser.js';
 import { startTestApp } from './helpers/env.js';
-import { sleep, withGateway } from './helpers/gateway.js';
+import { sleep, startTestGateway, withGateway } from './helpers/gateway.js';
 
 // F05 — API de parceiros: contrato fixo do brief (CA-F05-01 a 06), cross-feature com a
 // F02 (CX-07) e a F04 (CX-08), e a lotação sob 30 compras simultâneas pela API (R07).
@@ -252,12 +252,22 @@ describe('F05 API de parceiros', () => {
 
   test('compra recusada pelo gateway libera a vaga na listagem (R05, R08)', async () => {
     const eventId = await createEvent({ capacity: 1 });
-    const res = await buyApi(eventId, { cardNumber: CARD.decline });
-    assert.equal(res.status, 202);
-    assert.equal((await listed(eventId)).availableSeats, 0);
-    await waitForStatus(res.data.ticketId, 'declined');
-    assert.equal((await getTicket(res.data.ticketId)).data.status, 'declined');
-    assert.equal((await listed(eventId)).availableSeats, 1);
+    // Gateway com escala 0,05 (recusa em 100–225 ms): com o padrão de 0,001 (2–4,5 ms) o
+    // webhook podia chegar antes da listagem e o teste via a vaga já liberada.
+    const slower = await startTestGateway({ delayScale: 0.05 });
+    const fastUrl = env.ctx.config.gatewayUrl;
+    env.ctx.config.gatewayUrl = slower.url;
+    try {
+      const res = await buyApi(eventId, { cardNumber: CARD.decline });
+      assert.equal(res.status, 202);
+      assert.equal((await listed(eventId)).availableSeats, 0);
+      await waitForStatus(res.data.ticketId, 'declined');
+      assert.equal((await getTicket(res.data.ticketId)).data.status, 'declined');
+      assert.equal((await listed(eventId)).availableSeats, 1);
+    } finally {
+      env.ctx.config.gatewayUrl = fastUrl;
+      await slower.close();
+    }
   });
 
   test('ordem dos erros da compra: 422 → 404 → 409 (CA-F05-03, C-F05-07)', async () => {
