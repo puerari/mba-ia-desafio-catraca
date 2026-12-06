@@ -26,6 +26,10 @@ function numberFromEnv(env, name, fallback) {
 // Não é chave de pagamento: o modo padrão não usa nenhuma.
 export const DEFAULT_GATEWAY_WEBHOOK_SECRET = 'catraca-dev-webhook-secret';
 
+// Chave da API de parceiros (F05), enviada no cabeçalho X-Api-Key. O padrão está
+// documentado no README (seção Credenciais) e é o que o avaliador usa.
+export const DEFAULT_PARTNER_API_KEY = 'catraca-parceiro-2026';
+
 export function loadConfig(env = process.env) {
   return {
     port: intFromEnv(env, 'PORT', 3000),
@@ -36,6 +40,7 @@ export function loadConfig(env = process.env) {
     gatewayUrl: strFromEnv(env, 'GATEWAY_URL', 'http://localhost:4000'),
     gatewayCallbackUrl: strFromEnv(env, 'GATEWAY_CALLBACK_URL', 'http://localhost:3000/internal/gateway/webhook'),
     gatewayWebhookSecret: strFromEnv(env, 'GATEWAY_WEBHOOK_SECRET', DEFAULT_GATEWAY_WEBHOOK_SECRET),
+    partnerApiKey: strFromEnv(env, 'PARTNER_API_KEY', DEFAULT_PARTNER_API_KEY),
   };
 }
 

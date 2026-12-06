@@ -55,8 +55,8 @@
       "wave": "W4",
       "dir": "docs/features/F05-api-parceiros",
       "branch": "feat/F05-api-parceiros",
-      "status": "pending",
-      "latestReport": null,
+      "status": "done",
+      "latestReport": "docs/features/F05-api-parceiros/reports/2026-12-05-2111-avaliacao.md",
       "pr": null
     },
     {

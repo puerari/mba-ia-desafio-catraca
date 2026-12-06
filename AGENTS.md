@@ -24,7 +24,7 @@ Só Docker, Git, bash e Node.js LTS são necessários no host. No Windows, traba
 - Organizador A: `organizador.a@catraca.dev` / `catraca123`
 - Organizador B: `organizador.b@catraca.dev` / `catraca123`
 - Participante: `participante@catraca.dev` / `catraca123`
-- Chave de parceiro (`X-Api-Key`): ver README, seção Credenciais (definida na F05).
+- Chave de parceiro (`X-Api-Key`): `catraca-parceiro-2026` (padrão de `PARTNER_API_KEY`; também no README, seção Credenciais).
 
 ## Mapa dos artefatos
 

@@ -10,7 +10,10 @@ import { createSlots } from './http/slots.js';
 export function createApp(ctx, { features = defaultFeatures } = {}) {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+  // Formulários só fora de /api/: lá a chave do parceiro vem antes de qualquer leitura do
+  // corpo (um formulário grande demais ou com charset inválido não pode responder antes do 401).
+  const urlencoded = express.urlencoded({ extended: false, limit: '20kb' });
+  app.use((req, res, next) => (/^\/api\//i.test(req.path) ? next() : urlencoded(req, res, next)));
 
   app.get('/health', async (_req, res) => {
     await ctx.db.query('SELECT 1');
