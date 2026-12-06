@@ -8,6 +8,11 @@
     "needs_fix": "o relatório mais recente reprovou algum item",
     "done": "o relatório mais recente aprova todos os itens e o PR está na main"
   },
+  "evaluatorFlow": {
+    "status": "done",
+    "latestReport": "docs/reports/2026-12-05-2233-fluxo-avaliador.md",
+    "evaluatedCommit": "2a3dfcf"
+  },
   "features": [
     {
       "id": "F01",
