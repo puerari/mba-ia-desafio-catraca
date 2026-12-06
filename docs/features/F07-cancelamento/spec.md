@@ -11,6 +11,7 @@ Consome: F02 (`ctx.events.requireOwnedEvent`, `lockForUpdate`, `renderManagement
 2. Evento inexistente ou de outro organizador → `{ ok: false, notFound: true }` (404, R13).
 3. Status diferente de `published`: rascunho → `Só é possível cancelar um evento publicado.`; já cancelado → `O evento já está cancelado.` (irreversível).
 4. `UPDATE events SET status = 'cancelled', cancelled_at = now(), updated_at = now() WHERE id = $1`.
+4a. `SELECT id FROM tickets WHERE event_id = $1 AND status IN ('pending','confirmed') FOR UPDATE` (acrescentado na implementação): sem essa trava, um webhook que confirma um pendente entre os passos 5 e 6 deixaria o ingresso `confirmed` num evento cancelado (o passo 5 já passou e o 6 não o encontra mais como pendente). Com as linhas travadas, o `UPDATE … WHERE status = 'pending'` do webhook espera o `COMMIT` do cancelamento e, ao reavaliar, encontra o ingresso já `cancelled`, então não muda nada.
 5. `UPDATE tickets SET status = 'refunded', updated_at = now() WHERE event_id = $1 AND status = 'confirmed'`.
 6. `UPDATE tickets SET status = 'cancelled', updated_at = now() WHERE event_id = $1 AND status = 'pending'`.
 7. Devolve `{ ok: true, refunded, cancelled }`.
