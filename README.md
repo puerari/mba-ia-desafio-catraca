@@ -104,7 +104,10 @@ O cancelamento troca os status na própria transação (confirmado → estornado
 - Implementadores e avaliadores foram **subagentes diferentes do Claude Code** (ferramenta `Agent`, `general-purpose`), cada um com **contexto vazio**. O avaliador recebia só o caminho do repositório, a feature, o commit e o [processo](docs/process/evaluation.md), e lia todo o resto do repositório. A sessão principal só orquestrou (escreveu PRD e specs, criou worktrees, abriu e mergeou PRs) e implementou a F01.
 - O avaliador trabalhava num **clone limpo do commit avaliado**, com projeto Compose e porta próprios, exercitava cada item do contrato e registrava a evidência (saída de comando, resposta HTTP, trecho de HTML).
 - Cada avaliação gerou **um relatório novo**, commitado sozinho e nunca editado depois (`git log --format="%h %ad" --date=iso -- <relatório>` mostra um único commit). Item reprovado voltou ao implementador, e um **novo** avaliador, também de contexto vazio, gerou outro relatório. Isso aconteceu na F02: o primeiro relatório reprovou por um teste intermitente, que um segundo aprovou após a correção.
-- Ao final, o Fluxo do avaliador completo rodou na `main`, a partir de um clone limpo, para pegar regressões entre features ([docs/reports/](docs/reports/)).
+- Ao final, o Fluxo do avaliador completo rodou na `main`, a partir de um clone limpo do GitHub, com um avaliador novo a cada rodada, para pegar regressões entre features ([docs/reports/](docs/reports/)):
+  - a [primeira rodada](docs/reports/2026-12-05-2200-fluxo-avaliador.md) aprovou os passos 1 a 16 e reprovou o 17, porque um teste falhou numa das execuções dos gates. O teste comparava horários pelo relógio de parede, que recua no WSL2. A mesma rodada mostrou que o temporizador do host anda ~6,5% adiantado, o que levava a recusa lenta para perto dos 30 s;
+  - a sessão principal corrigiu as duas coisas no [PR #8](https://github.com/puerari/mba-ia-desafio-catraca/pull/8): o teste passou a usar o estado da cobrança, e as janelas do gateway ganharam margem para deriva do relógio. Um avaliador novo reavaliou a F03 e a aprovou;
+  - a [segunda rodada](docs/reports/2026-12-05-2233-fluxo-avaliador.md) aprovou os 17 passos, com os gates aprovados em 3 execuções seguidas.
 
 ## Regras de entrega
 
